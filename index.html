@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Spese</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spese">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #f2f2f7; }
+  @media (prefers-color-scheme: dark) { html, body { background: #000; } }
+  iframe { position: fixed; top: env(safe-area-inset-top); left: 0; width: 100%; border: 0;
+    height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  p { font: 16px -apple-system, system-ui, sans-serif; padding: 24px; color: #555; }
+</style>
+</head>
+<body>
+<script>
+  // L'indirizzo dell'app è pubblico; la chiave NO: sta solo dopo il # del link sul tuo telefono
+  // (la parte dopo # non viene mai inviata al server di questa pagina).
+  var APP = 'https://script.google.com/macros/s/AKfycbxY_w43yrv6qlQV_ElCS4uy9Dwi7BlUuBbaX0zZKq4cBFZE1Sb3gR6FH6zoSqEeZFsB/exec';
+  var k = (location.hash.match(/k=([^&]+)/) || [])[1];
+  try { if (k) localStorage.setItem('spese_k', k); else k = localStorage.getItem('spese_k'); } catch (e) {}
+  if (k) {
+    var f = document.createElement('iframe');
+    f.src = APP + '?k=' + encodeURIComponent(k);
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  } else {
+    document.body.innerHTML = '<p>Apri il link completo che ti è stato dato (quello con #k=…).</p>';
+  }
+</script>
+</body>
+</html>
